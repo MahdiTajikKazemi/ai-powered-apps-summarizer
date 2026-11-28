@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post('/api/chat', chatController.sendMessage);
 
-router.post('/api/products/:id/reviews', reviewController.getReviews);
+router.get('/api/products/:id/reviews', reviewController.getReviews);
 
 router.post(
    '/api/products/:id/reviews/summarize',
