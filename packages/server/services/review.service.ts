@@ -14,14 +14,15 @@ export const reviewService = {
 
       const prompt = template.replace('{{reviews}}', joinedReviews);
 
-      // const { text: summary } = await llmClient.generateText({
-      //    model: 'gpt-4.1',
-      //    prompt,
-      //    temperature: 0.2,
-      //    maxTokens: 500,
-      // });
+      const { text: summary } = await llmClient.generateText({
+         model: 'gpt-4.1',
+         prompt,
+         temperature: 0.2,
+         maxTokens: 500,
+      });
 
-      const summary = 'This a test summary...';
+      //Mocked LLM api response
+      // const summary = 'This a test summary...';
 
       await reviewRepository.storeReviewSummary(productId, summary);
       return summary;
