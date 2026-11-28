@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Skeleton from 'react-loading-skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { HiSparkles } from 'react-icons/hi2';
 import StarRating from './StarRating';
@@ -31,6 +30,7 @@ type SummarizeResponse = {
 const ReviewList = ({ productId }: Props) => {
    const [summary, setSummary] = useState('');
    const [isSummaryLoading, setIsSummaryLoading] = useState(false);
+   const [summaryError, setSummaryError] = useState('');
 
    const {
       data: reviewData,
@@ -42,14 +42,21 @@ const ReviewList = ({ productId }: Props) => {
    });
 
    const handleSummarize = async () => {
-      setIsSummaryLoading(true);
+      try {
+         setIsSummaryLoading(true);
+         setSummaryError('');
 
-      const { data } = await axios.post<SummarizeResponse>(
-         `/api/products/${productId}/reviews/summarize`
-      );
+         const { data } = await axios.post<SummarizeResponse>(
+            `/api/products/${productId}/reviews/summarize`
+         );
 
-      setSummary(data.summary);
-      setIsSummaryLoading(false);
+         setSummary(data.summary);
+      } catch (error) {
+         console.log(error);
+         setSummaryError('Could not summarize the reviews. Try again!');
+      } finally {
+         setIsSummaryLoading(false);
+      }
    };
 
    const fetchReviews = async () => {
@@ -101,6 +108,7 @@ const ReviewList = ({ productId }: Props) => {
                   )}
                </div>
             )}
+            {summaryError && <p className="text-red-500">{summaryError}</p>}
          </div>
          <div className="flex flex-col gap-5">
             {reviewData?.reviews.map((review) => (
