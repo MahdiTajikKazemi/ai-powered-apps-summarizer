@@ -24,6 +24,9 @@ export const reviewService = {
       //Using huggingface models
       // const summary = await llmClient.summarizeReviews(joinedReviews)
 
+      //Using our locally running models with Ollama
+      // const summary = await llmClient.summarizeReviewsLocally(joinedReviews);
+
       //Mocked LLM api response
       // const summary = 'This a test summary...';
 
