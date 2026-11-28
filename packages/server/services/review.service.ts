@@ -21,6 +21,9 @@ export const reviewService = {
          maxTokens: 500,
       });
 
+      //Using huggingface models
+      // const summary = await llmClient.summarizeReviews(joinedReviews)
+
       //Mocked LLM api response
       // const summary = 'This a test summary...';
 
